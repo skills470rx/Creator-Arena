@@ -194,6 +194,36 @@ async function handleAddCreator(e) {
   
   // Analyze URL
   const result = await analyzeProfileUrl(profileUrl);
+
+  async function analyzeCreator(url){
+
+    const res = await fetch("/.netlify/functions/extract",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            url
+        })
+
+    });
+
+    const json = await res.json();
+
+    if(!json.success){
+
+        alert("Analyze failed");
+
+        return;
+
+    }
+
+    createCreatorCard(json.creator);
+
+  }
   
   // Create new creator
   const newCreator = {
