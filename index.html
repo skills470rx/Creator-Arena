@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Arena - Discover & Rank Top Creators</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🏆</span>
+          <div>
+            <h1>Creator Arena</h1>
+            <p>Discover & Rank Top Creators</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Add Creator Section -->
+    <section class="add-creator-section">
+      <div class="section-header">
+        <h2>Add Creator</h2>
+        <p>Paste a profile URL and we'll analyze it</p>
+      </div>
+      <form id="addCreatorForm" class="add-creator-form-simple">
+        <input 
+          type="url" 
+          id="profileUrl" 
+          placeholder="https://..." 
+          required
+        >
+        <button type="submit" class="btn btn-primary" id="analyzeBtn">Analyze</button>
+      </form>
+      <div id="analyzeStatus" class="analyze-status"></div>
+    </section>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <button class="category-btn active" data-category="All">🏆 All</button>
+      <button class="category-btn" data-category="AI">AI</button>
+      <button class="category-btn" data-category="Developer">Developer</button>
+      <button class="category-btn" data-category="Gamer">Gamer</button>
+      <button class="category-btn" data-category="Artist">Artist</button>
+      <button class="category-btn" data-category="Music">Music</button>
+      <button class="category-btn" data-category="Education">Education</button>
+    </div>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard-section">
+      <div class="section-header">
+        <h2>🏆 Leaderboard</h2>
+      </div>
+      <div id="leaderboard" class="leaderboard">
+        <!-- Creator cards will be inserted here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Score Breakdown Modal -->
+  <div id="scoreModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close">&times;</span>
+      <h2>Creator Score Breakdown</h2>
+      <div id="modalBody" class="modal-body">
+        <!-- Score details will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
